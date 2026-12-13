@@ -1,6 +1,6 @@
 ---
 name: component-scout
-description: Scout the user's bookmarked UI component libraries (Aceternity, shadcnblocks, 21st.dev, Space UI, Planes, Skecher, Componentry, BoardUI, Neobrutalism, prompt-kit, HeroUI, Mantine UI, Lucide) for ready-made components before hand-building UI. Use when designing or building front-end UI: a page, section, layout, dashboard, form, chat interface, animation, or icon.
+description: "Scout the user's bookmarked UI component libraries (Aceternity, shadcnblocks, 21st.dev, Space UI, Planes, Skecher, Componentry, BoardUI, Neobrutalism, prompt-kit, HeroUI, Mantine UI, Lucide) for ready-made components before hand-building UI. Use when designing or building front-end UI: a page, section, layout, dashboard, form, chat interface, animation, or icon."
 ---
 
 # Component scout
@@ -18,7 +18,7 @@ Read `package.json` and `components.json`. Most sources ship shadcn registries (
 ## 3. Search
 
 ```bash
-python3 -I ~/.claude/skills/component-scout/scout.py "pricing" "date picker" "chat input"
+python3 -I <this skill's folder>/scout.py "pricing" "date picker" "chat input"
 ```
 
 Flags: `--per-source N` (default 4), `--only aceternity,planes,...`, `--refresh` (ignore the 7-day cache), `--list` (show sources and index sizes). Try a synonym when a query comes back thin (`"plans"` for pricing, `"modal"` for dialog).

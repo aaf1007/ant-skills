@@ -1,50 +1,64 @@
 # ant-skills
 
-My [Claude Code skills](https://code.claude.com/docs/en/skills), grouped by what they're for. Each skill has its own README with details.
+My [agent skills](https://agentskills.io): plain `SKILL.md` folders that work with any agent that supports the format, such as Claude Code, Codex or Cursor. Each skill has its own README with details.
 
 ## Skills
 
+Every skill lives in [`skills/`](skills). The sections below only group them by what they're for.
+
+### Development
+
 | skill | what it does | how it starts |
 |---|---|---|
-| **development** | | |
-| [`component-scout`](development/component-scout) | searches my bookmarked UI component libraries (shadcnblocks, Aceternity, 21st.dev, prompt-kit and 9 more) for ready-made components before building UI by hand | on its own when Claude builds UI, or `/component-scout` |
-| [`ship-pr`](development/ship-pr) | commits, pushes, opens or updates the PR, self-reviews the diff, then checks CI and review comments | `/ship-pr` only |
-| **content-creation** | _(none yet)_ | |
+| [`component-scout`](skills/component-scout) | searches my bookmarked UI component libraries (shadcnblocks, Aceternity, 21st.dev, prompt-kit and 9 more) for ready-made components before building UI by hand | on its own when the agent builds UI, or `/component-scout` |
+| [`ship-pr`](skills/ship-pr) | commits, pushes, opens or updates the PR, self-reviews the diff, then checks CI and review comments | `/ship-pr` only |
+| [`ownership`](skills/ownership) | quizzes you on your own diff before you ship it, until you can explain what it does, why, and what could break; depth scales with the size and risk of the change | on its own when you ask to be quizzed on or to own a change, or `/ownership` |
+
+### Learning
+
+| skill | what it does | how it starts |
+|---|---|---|
+| [`tutor`](skills/tutor) | teaches a topic to mastery by asking questions: diagnostic, a 0–5 skill map, strict grading, surprise reviews and a final test | on its own when you say "teach me", "quiz me" and similar, or `/tutor` |
+
+### Content creation
+
+_None yet._
 
 ## Install
 
+**Any agent**, with the [`skills`](https://github.com/vercel-labs/skills) CLI. It asks which skills and which agents:
+
+```bash
+npx skills add aaf1007/ant-skills
+```
+
+**Linked to this repo**, for editing the skills:
+
 ```bash
 git clone https://github.com/aaf1007/ant-skills.git ~/ant-skills
-~/ant-skills/install.sh
+~/ant-skills/install.sh                                # links into ~/.claude/skills
+~/ant-skills/install.sh ~/.agents/skills ./.claude/skills   # or into any skills folders you name
 ```
 
-`install.sh` symlinks each skill into `~/.claude/skills/<name>`. Claude Code only finds skills one folder deep, so the category folders exist only in this repo. Because they're symlinks, edits here take effect right away.
-
-To link somewhere else, set `CLAUDE_SKILLS_DIR`:
-
-```bash
-CLAUDE_SKILLS_DIR=/path/to/project/.claude/skills ~/ant-skills/install.sh
-```
-
-If `~/.claude/skills/<name>` is already a real folder rather than a symlink, the script skips that skill and says so. Move the folder aside and run it again.
+`install.sh` symlinks each skill into every folder you pass. Because they're symlinks, edits here take effect right away. If a skill's name is already taken by a real folder rather than a link, the script skips it and says so. Move the folder aside and run it again.
 
 **Update:** `git pull`. The links point into the repo, so there's nothing to reinstall. Run `./install.sh` again only if new skills arrived.
 
-**Uninstall a skill:** `rm ~/.claude/skills/<name>`. This removes only the link; the repo copy stays.
+**Uninstall a skill:** delete its link, e.g. `rm ~/.claude/skills/<name>`. The repo copy stays.
 
 ## Layout
 
 ```text
-<category>/
+skills/
   <skill-name>/
-    SKILL.md     # what Claude reads: frontmatter (name, description) + instructions
+    SKILL.md     # what the agent reads: frontmatter (name, description) + instructions
     README.md    # what people read on GitHub
     ...          # any scripts the skill runs (e.g. scout.py)
 ```
 
 ## Adding a skill
 
-1. Create `<category>/<skill-name>/SKILL.md`. Make a new category folder if none fits.
-2. Add a `README.md` next to it saying what the skill does, how it starts, and what it needs. Put instructions for Claude in `SKILL.md` only; Claude Code doesn't load the README.
+1. Create `skills/<skill-name>/SKILL.md`.
+2. Add a `README.md` next to it saying what the skill does, how it starts, and what it needs. Put instructions for the agent in `SKILL.md` only; agents don't load the README.
 3. Run `./install.sh`.
-4. Add a row to the table above, then commit and push.
+4. Add a row to the right section above (or start a new section), then commit and push.
