@@ -4,7 +4,7 @@ Takes the current work from a dirty tree to a pushed, self-reviewed pull request
 
 ## When it runs
 
-Only when you type `/ship-pr`. Claude never starts it on its own: the skill sets `disable-model-invocation: true`, because it commits and pushes.
+Only when you type `/ship-pr`. The agent never starts it on its own, because it commits and pushes: its description says so, and it sets `disable-model-invocation: true` for agents that support that field.
 
 ## Requirements
 
@@ -32,4 +32,4 @@ It finishes with the PR URL, the commits it pushed, the check status, and anythi
 
 ## Files
 
-- [`SKILL.md`](SKILL.md): the instructions Claude reads.
+- [`SKILL.md`](SKILL.md): the instructions the agent reads.

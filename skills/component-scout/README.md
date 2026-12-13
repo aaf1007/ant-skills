@@ -1,15 +1,15 @@
 # component-scout
 
-Searches my bookmarked UI component libraries for ready-made components before Claude builds UI by hand.
+Searches my bookmarked UI component libraries for ready-made components before your agent builds UI by hand.
 
 One query hits 13 libraries at once (Aceternity, shadcnblocks, 21st.dev, Space UI, Planes, Skecher, Componentry, BoardUI, Neobrutalism, prompt-kit, HeroUI, Mantine UI, Lucide) and returns a preview link and an install command for each match.
 
 ## When it runs
 
-- **On its own:** Claude loads it when it's about to design or build front-end UI, such as a page, section, dashboard, form, chat interface, animation or icon.
-- **By hand:** type `/component-scout` in Claude Code.
+- **On its own:** the agent loads it when it's about to design or build front-end UI, such as a page, section, dashboard, form, chat interface, animation or icon.
+- **By hand:** type `/component-scout`, or ask your agent to use the component-scout skill.
 
-When it runs, Claude breaks the design into pieces, checks your stack in `package.json` and `components.json`, and searches for each piece. It then reads the best candidates' source, reports one pick per piece, and installs the free ones. It asks before installing anything Pro or anything that pulls in a heavy dependency. The full procedure is in [`SKILL.md`](SKILL.md).
+When it runs, the agent breaks the design into pieces, checks your stack in `package.json` and `components.json`, and searches for each piece. It then reads the best candidates' source, reports one pick per piece, and installs the free ones. It asks before installing anything Pro or anything that pulls in a heavy dependency. The full procedure is in [`SKILL.md`](SKILL.md).
 
 ## Requirements
 
@@ -18,7 +18,7 @@ When it runs, Claude breaks the design into pieces, checks your stack in `packag
 ## Running the searcher yourself
 
 ```bash
-python3 -I development/component-scout/scout.py "pricing" "date picker" "chat input"
+python3 -I skills/component-scout/scout.py "pricing" "date picker" "chat input"
 ```
 
 | flag | does |
@@ -64,7 +64,7 @@ A `(pro)` after a title means the component needs a paid license.
 
 ## Files
 
-- [`SKILL.md`](SKILL.md): the instructions Claude reads.
+- [`SKILL.md`](SKILL.md): the instructions the agent reads.
 - [`scout.py`](scout.py): the searcher.
 
 ## Adding a source
