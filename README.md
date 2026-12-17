@@ -10,6 +10,7 @@ Every skill lives in [`skills/`](skills). The sections below only group them by 
 
 | skill | what it does | how it starts |
 |---|---|---|
+| [`catch-up`](skills/catch-up) | summarizes what changed, which decisions are settled and what still needs you. Read-only by default, with options to dig deeper, hand off, resume or clean up | say "catch me up", use `/catch-up` in Claude Code or `$catch-up` in Codex |
 | [`design-with-me`](skills/design-with-me) | helps you plan a project one engineering decision at a time, challenges assumptions and records tradeoffs and acceptance tests | ask for architecture coaching, use `/design-with-me` in Claude Code or `$design-with-me` in Codex |
 | [`component-scout`](skills/component-scout) | searches my bookmarked UI component libraries (shadcnblocks, Aceternity, 21st.dev, prompt-kit and 9 more) for ready-made components before building UI by hand | on its own when the agent builds UI, or `/component-scout` |
 | [`taste`](skills/taste) | applies [my engineering preferences](skills/taste/references/default.md) or your own local profile | during design and review, or `/taste` to refine a preference |
