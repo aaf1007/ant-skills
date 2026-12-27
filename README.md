@@ -16,6 +16,7 @@ Every skill lives in [`skills/`](skills). The sections below only group them by 
 | [`taste`](skills/taste) | applies [my engineering preferences](skills/taste/references/default.md) or your own local profile | during design and review, or `/taste` to refine a preference |
 | [`init-taste`](skills/init-taste) | interviews you about coding tradeoffs and saves your own profile in `~/.agents/taste.md` | `/init-taste` in Claude Code or `$init-taste` in Codex |
 | [`unslop-code`](skills/unslop-code) | simplifies code changes using project conventions and optional personal preferences | after implementation, during `/ship-pr`, or on demand with `/unslop-code` |
+| [`break-feature`](skills/break-feature) | tries to break a feature, diff or PR with adversarial tests, then reports the shortest reproducible failures | on its own when you say "try to break this", or `/break-feature` |
 | [`ship-pr`](skills/ship-pr) | cleans up code, verifies, commits, pushes, opens or updates the PR, self-reviews the diff, then checks CI and review comments | `/ship-pr` only |
 | [`ownership`](skills/ownership) | walks you through a code change, or quizzes you on it until you can explain what it does, why, and what could break; depth scales with the size and risk of the change, and blind spots come back for a re-quiz days later | on its own when you ask how a change works ("explain how this works") or to be quizzed on it, or `/ownership` |
 
