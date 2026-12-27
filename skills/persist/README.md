@@ -7,6 +7,18 @@ $persist Fix duplicate exports on retry. Reproduce it, fix it, and verify
 that retrying creates exactly one file. Keep the changes local.
 ```
 
+## Smaller commits and PRs
+
+For Git work, `persist` makes a local commit after each verified change so you can revert one behavior and its tests together. For example, a retry fix and a separate change to the export progress indicator get separate commits. The final summary lists each commit and what it changed. Say “leave the changes uncommitted” to opt out.
+
+| Changed lines | What happens |
+|---|---|
+| 200 in progress | Check whether the current change can be finished or split. |
+| 400 across the PR | Plan where the next PR should start. |
+| Over 600 across the PR | Split the work before publishing. An indivisible change needs explicit approval to exceed the limit. |
+
+The [size check](scripts/check_size.py) counts additions and deletions against the PR's merge base, including earlier commits. It previews the staged snapshot before a commit and checks the committed branch before publishing. It runs during `persist` and installs no Git hooks. Publishing still needs your permission.
+
 ## Parallel testing
 
 Once a feature or fix runs, the lead sends one fresh agent to run [break-feature](../break-feature) while the lead runs regression checks. For the export example, the tester might interrupt a save and retry before the first write finishes, then count the files on disk.

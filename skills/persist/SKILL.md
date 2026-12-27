@@ -13,6 +13,29 @@ Recover the goal, constraints, and latest corrections from the request and threa
 
 Honor the user's limits on time, cost, tools and side effects. This mode grants no extra authority to delegate, publish, deploy, schedule work, or change a host goal. Use an existing matching host goal if present and follow its lifecycle rules.
 
+## Keep Git changes reversible
+
+For implementation in Git, inspect the branch, existing edits and staged changes before starting or resuming. Identify the actual PR target or intended integration branch. Plan changes that can be reviewed and reverted separately. Give parallel workers the same boundaries. The lead owns commits in a shared checkout.
+
+**Commit locally after each verified change**, before starting the next independent one. Keep a behavior and its tests together. Around 200 uncommitted lines, including new files, pause to finish or split the current change. Never cut a working change in half to hit a number. Respect no-commit requests and repository rules. When commits are unavailable, record the proposed boundaries in the checkpoint.
+
+Review the exact staged diff and include only task-owned changes. Preserve unrelated edits and staging. Isolate the task's index if needed. Leave secrets out. Record each commit's short SHA and purpose for rollback. Keep these commits separate unless the user asks to squash.
+
+### Check the whole PR
+
+Run [check_size.py](scripts/check_size.py) from the checkout. Set `skill_dir` to this skill's absolute directory and `base` to the current PR target, such as `origin/main` or the parent of a stacked PR. Never use the feature branch's own tracking ref as the target. Check on entry, **with `--staged` before each commit**, and **without it before every push or PR**. Recheck if the base changes.
+
+```sh
+python3 -I "$skill_dir/scripts/check_size.py" "$base" --staged
+python3 -I "$skill_dir/scripts/check_size.py" "$base"
+```
+
+Count additions plus deletions from the merge base. The staged preview uses the index, so check for missing unstaged and untracked work separately. A commit never resets the PR total. Review binary files separately.
+
+- At **400 lines**, plan the next branch. If the next change would exceed **600 lines** in total, split at the last tested commit before adding it.
+- **Do not publish over 600 lines** without explicit approval. Continue independent work from the original base or dependent work on a local branch based on the completed part. Preserve existing history. Push or open additional PRs only when authorized. If a change cannot be split safely, explain why and report the measured size.
+- Exit 1 means over the limit. On exit 2 or missing Python, verify the same totals with Git (`git diff --numstat "$base"...HEAD` for committed changes and `git diff --cached --numstat "$(git merge-base "$base" HEAD)"` for the preview). Never treat an unknown size as a pass.
+
 ## Keep making progress
 
 1. Pick the next unmet condition. Do the smallest useful piece of work that could satisfy it or resolve an uncertainty. Run the relevant check while the context is fresh.
@@ -46,7 +69,7 @@ On resume, find the matching checkpoint in the same workspace. Ask if several fi
 
 ## Stop deliberately
 
-- **Verified** — Every requested outcome has evidence. Mark the checkpoint complete if one exists. Report the result, decisive checks and any relevant limitations. Leave optional improvements alone.
+- **Verified** — Every requested outcome has evidence. Mark the checkpoint complete if one exists. Report the result, decisive checks and relevant limitations. List each new commit's short SHA and what reverting it would undo. Leave optional improvements alone.
 - **Blocked or out of budget** — No useful authorized step remains, or a limit has been reached. Save the partial result and identify the smallest missing input, permission or external change, plus the exact check to run next. Distinguish unverified work from failures.
 - **Paused or cancelled** — Respect the user's stop immediately. Do not restart on your own.
 
