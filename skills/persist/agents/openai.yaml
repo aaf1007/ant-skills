@@ -1,0 +1,4 @@
+interface:
+  display_name: "Persistent Mode"
+  short_description: "Keep working toward a verified outcome across interruptions"
+  default_prompt: "Use $persist to finish the current task and verify the result within the agreed scope."
